@@ -1,0 +1,54 @@
+<section class="profile-page">
+  <div class="page-header">
+    <h1><i class="fas fa-user-circle"></i> Mein Profil</h1>
+  </div>
+
+  <div class="profile-container">
+    <div class="profile-card">
+      <div class="profile-avatar-section">
+        <div class="avatar-wrapper">
+          <% if (user.profilePicture) { %>
+            <img src="<%= user.profilePicture %>" alt="Profilbild" class="avatar" id="avatar-preview">
+          <% } else { %>
+            <div class="avatar-placeholder" id="avatar-preview">
+              <i class="fas fa-user"></i>
+            </div>
+          <% } %>
+          <label for="profile-upload" class="avatar-edit-btn">
+            <i class="fas fa-camera"></i>
+          </label>
+          <input type="file" id="profile-upload" name="profilePicture" accept="image/*" style="display:none">
+        </div>
+        <p class="avatar-hint">Klicke auf das Bild, um ein Profilbild hochzuladen</p>
+      </div>
+
+      <form id="profile-form" class="profile-form">
+        <div class="form-group">
+          <label for="username"><i class="fas fa-user"></i> Benutzername</label>
+          <input type="text" id="username" value="<%= user.username %>" disabled class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="email"><i class="fas fa-envelope"></i> E-Mail</label>
+          <input type="email" id="email" value="<%= user.email %>" disabled class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="displayName"><i class="fas fa-id-badge"></i> Anzeigename</label>
+          <input type="text" id="displayName" name="displayName" value="<%= user.displayName %>" placeholder="Dein Anzeigename" class="form-control">
+        </div>
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="reminderEnabled" name="reminderEnabled" <%= user.reminderEnabled ? 'checked' : '' %>>
+            <span>Erinnerungen aktivieren</span>
+          </label>
+        </div>
+        <div class="form-group" id="reminder-email-group" style="display: <%= user.reminderEnabled ? 'block' : 'none' %>">
+          <label for="reminderEmail"><i class="fas fa-bell"></i> Erinnerung per E-Mail</label>
+          <input type="email" id="reminderEmail" name="reminderEmail" value="<%= user.reminderEmail %>" placeholder="deine@email.de" class="form-control">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">
+          <i class="fas fa-save"></i> Profil speichern
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

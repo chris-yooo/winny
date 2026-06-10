@@ -1,0 +1,145 @@
+<section class="admin-page">
+  <div class="page-header">
+    <h1><i class="fas fa-plus-circle"></i> Neues Spiel hinzufügen</h1>
+  </div>
+
+  <div class="admin-container">
+    <form id="add-match-form" class="admin-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="matchday"><i class="fas fa-calendar"></i> Spieltag</label>
+          <input type="number" id="matchday" name="matchday" min="1" required class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="round"><i class="fas fa-trophy"></i> Runde</label>
+          <select id="round" name="round" class="form-control">
+            <option value="Gruppenphase">Gruppenphase</option>
+            <option value="Achtelfinale">Achtelfinale</option>
+            <option value="Viertelfinale">Viertelfinale</option>
+            <option value="Halbfinale">Halbfinale</option>
+            <option value="Finale">Finale</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="teamA"><i class="fas fa-flag"></i> Team A</label>
+          <input type="text" id="teamA" name="teamA" placeholder="z.B. Deutschland" required class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="flagA"><i class="fas fa-flag-checkered"></i> Flagge A (Emoji)</label>
+          <input type="text" id="flagA" name="flagA" placeholder="🇩🇪" class="form-control">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="teamB"><i class="fas fa-flag"></i> Team B</label>
+          <input type="text" id="teamB" name="teamB" placeholder="z.B. Japan" required class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="flagB"><i class="fas fa-flag-checkered"></i> Flagge B (Emoji)</label>
+          <input type="text" id="flagB" name="flagB" placeholder="🇯🇵" class="form-control">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="date"><i class="fas fa-calendar-alt"></i> Spiel-Datum</label>
+          <input type="datetime-local" id="date" name="date" required class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="deadline"><i class="fas fa-clock"></i> Tipp-Deadline</label>
+          <input type="datetime-local" id="deadline" name="predictionDeadline" required class="form-control">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="venue"><i class="fas fa-map-marker-alt"></i> Stadion/Ort</label>
+        <input type="text" id="venue" name="venue" placeholder="z.B. MetLife Stadium, New Jersey" class="form-control">
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">
+        <i class="fas fa-plus"></i> Spiel hinzufügen
+      </button>
+    </form>
+
+    <div id="success-message" class="alert alert-success" style="display: none; margin-top: 1rem;">
+      <i class="fas fa-check-circle"></i> Spiel erfolgreich hinzugefügt!
+    </div>
+  </div>
+</section>
+
+<style>
+.admin-page {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.admin-container {
+  background: var(--color-bg-card);
+  border-radius: var(--radius);
+  padding: 2rem;
+  border: 1px solid var(--color-border);
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<script>
+document.getElementById('add-match-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  
+  const formData = {
+    matchday: parseInt(document.getElementById('matchday').value),
+    round: document.getElementById('round').value,
+    teamA: {
+      name: document.getElementById('teamA').value,
+      flag: document.getElementById('flagA').value
+    },
+    teamB: {
+      name: document.getElementById('teamB').value,
+      flag: document.getElementById('flagB').value
+    },
+    date: new Date(document.getElementById('date').value).toISOString(),
+    predictionDeadline: new Date(document.getElementById('deadline').value).toISOString(),
+    venue: document.getElementById('venue').value,
+    status: 'upcoming'
+  };
+
+  try {
+    const response = await fetch('/admin/matches', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(formData)
+    });
+
+    if (response.ok) {
+      document.getElementById('success-message').style.display = 'block';
+      document.getElementById('add-match-form').reset();
+      setTimeout(() => {
+        document.getElementById('success-message').style.display = 'none';
+      }, 3000);
+    }
+  } catch (error) {
+    alert('Fehler beim Hinzufügen des Spiels');
+  }
+});
+</script>

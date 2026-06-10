@@ -1,0 +1,52 @@
+<section class="leaderboard-page">
+  <div class="page-header">
+    <h1><i class="fas fa-trophy"></i> Live-Tabelle</h1>
+    <p>Wer führt die WM-Tipp-Wertung an?</p>
+  </div>
+
+  <div class="leaderboard-container">
+    <table class="leaderboard-table">
+      <thead>
+        <tr>
+          <th class="rank-col">#</th>
+          <th class="player-col">Spieler</th>
+          <th class="points-col">Punkte</th>
+          <th class="correct-col">Richtig</th>
+          <th class="exact-col">Exakt</th>
+          <th class="tips-col">Tipps</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% leaderboard.forEach((user, index) => { %>
+          <tr class="<%= user._id.toString() === user._id.toString() ? 'current-user' : '' %>">
+            <td class="rank-col">
+              <% if (index === 0) { %>
+                <span class="rank gold"><i class="fas fa-crown"></i></span>
+              <% } else if (index === 1) { %>
+                <span class="rank silver"><i class="fas fa-medal"></i></span>
+              <% } else if (index === 2) { %>
+                <span class="rank bronze"><i class="fas fa-medal"></i></span>
+              <% } else { %>
+                <span class="rank"><%= index + 1 %></span>
+              <% } %>
+            </td>
+            <td class="player-col">
+              <% if (user.profilePicture) { %>
+                <img src="<%= user.profilePicture %>" alt="Profilbild" class="player-avatar">
+              <% } else { %>
+                <div class="player-avatar-placeholder">
+                  <i class="fas fa-user"></i>
+                </div>
+              <% } %>
+              <span class="player-name"><%= user.displayName || user.username %></span>
+            </td>
+            <td class="points-col"><strong><%= user.totalPoints || 0 %></strong></td>
+            <td class="correct-col"><%= user.correctPredictions || 0 %></td>
+            <td class="exact-col"><%= user.exactPredictions || 0 %></td>
+            <td class="tips-col"><%= user.totalTips || 0 %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+</section>

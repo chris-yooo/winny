@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - WM Tipp 2026</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="auth-page">
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <i class="fas fa-futbol"></i>
+        <h1>WM Tipp 2026</h1>
+      </div>
+      <h2>Anmelden</h2>
+      <% if (error) { %>
+        <div class="alert alert-error"><%= error %></div>
+      <% } %>
+      <form action="/login" method="POST" class="auth-form">
+        <div class="form-group">
+          <label for="username"><i class="fas fa-user"></i> Benutzername</label>
+          <input type="text" id="username" name="username" required placeholder="Dein Benutzername">
+        </div>
+        <div class="form-group">
+          <label for="password"><i class="fas fa-lock"></i> Passwort</label>
+          <input type="password" id="password" name="password" required placeholder="Dein Passwort">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">
+          <i class="fas fa-sign-in-alt"></i> Anmelden
+        </button>
+      </form>
+      <p class="auth-link">Noch kein Konto? <a href="/register">Jetzt registrieren</a></p>
+    </div>
+  </div>
+</body>
+</html>

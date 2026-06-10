@@ -1,0 +1,54 @@
+<section class="predictions-page">
+  <div class="page-header">
+    <h1><i class="fas fa-pen"></i> Tipps abgeben</h1>
+    <p>Wähle die Ergebnisse für die kommenden Spiele</p>
+  </div>
+
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+
+  <% if (matches.length > 0) { %>
+    <form id="predictions-form" class="predictions-form">
+      <% matches.forEach((match, index) => { %>
+        <div class="prediction-card">
+          <div class="prediction-match-info">
+            <span class="matchday">Spieltag <%= match.matchday %></span>
+            <span class="match-date">
+              <i class="fas fa-clock"></i>
+              <%= new Date(match.date).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) %>
+            </span>
+          </div>
+          <div class="prediction-teams">
+            <div class="prediction-team">
+              <span class="team-flag"><%= match.teamA.flag || '🏳️' %></span>
+              <span class="team-name"><%= match.teamA.name %></span>
+            </div>
+            <div class="prediction-score-input">
+              <input type="number" name="scoreA_<%= match._id %>" min="0" max="30" value="0" class="score-input" data-match="<%= match._id %>" data-team="A">
+              <span class="score-separator">:</span>
+              <input type="number" name="scoreB_<%= match._id %>" min="0" max="30" value="0" class="score-input" data-match="<%= match._id %>" data-team="B">
+            </div>
+            <div class="prediction-team">
+              <span class="team-flag"><%= match.teamB.flag || '🏳️' %></span>
+              <span class="team-name"><%= match.teamB.name %></span>
+            </div>
+          </div>
+          <div class="prediction-deadline">
+            <i class="fas fa-exclamation-triangle"></i>
+            Tipp-Deadline: <%= new Date(match.predictionDeadline).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) %>
+          </div>
+        </div>
+      <% }); %>
+      <button type="submit" class="btn btn-primary btn-large btn-full">
+        <i class="fas fa-paper-plane"></i> Alle Tipps absenden
+      </button>
+    </form>
+  <% } else { %>
+    <div class="empty-state">
+      <i class="fas fa-check-circle"></i>
+      <p>Alle Tipps für die kommenden Spiele wurden abgegeben!</p>
+      <a href="/leaderboard" class="btn btn-primary">Zur Tabelle</a>
+    </div>
+  <% } %>
+</section>
