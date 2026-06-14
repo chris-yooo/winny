@@ -103,6 +103,18 @@ app.use('/', leaderboardRoutes);
 app.use('/', profileRoutes);
 app.use('/admin', adminRoutes);
 
+// Set isAdmin globally for all authenticated users (for now, everyone is admin)
+app.use((req, res, next) => {
+  res.locals.user = req.user || null;
+  res.locals.isAdmin = !!req.isAuthenticated(); // Everyone with login can access admin features
+  
+  if (!res.locals.user && req.isAuthenticated()) {
+    res.locals.user = req.user;
+  }
+  
+  next();
+});
+
 // == Home Page ==
 app.get('/', (req, res) => {
   if (req.isAuthenticated()) {

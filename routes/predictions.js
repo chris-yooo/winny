@@ -73,7 +73,19 @@ router.post('/tipps', ensureAuth, async (req, res) => {
 
 // Tipp speichern (einzelnes Spiel - für AJAX/individuelle Updates)
 router.post('/tipps/:matchId', ensureAuth, async (req, res) => {
-    res.status(500).render('error', { message: 'Interner Fehler' });
+  try {
+    const { scoreA, scoreB } = req.body;
+
+    await Prediction.findOneAndUpdate(
+      { user: req.user._id, match: req.params.matchId },
+      { scoreA: parseInt(scoreA), scoreB: parseInt(scoreB) },
+      { upsert: true, new: true }
+    );
+
+    res.json({ success: true });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Interner Fehler' });
   }
 });
 

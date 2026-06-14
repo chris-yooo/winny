@@ -9,7 +9,30 @@ router.get('/spiel-hinzufuegen', (req, res) => {
   res.render('admin/add-match', { user: req.user });
 });
 
-// Admin: Alle Spiele anzeigen
+// Admin: Alle Spiele mit Ergebnis-Eingabe
+router.get('/spiele-ubersicht', async (req, res) => {
+  try {
+    const matches = await Match.find().sort({ date: 1 });
+    
+    // Für jedes Spiel die echten Tipps laden
+    for (const match of matches) {
+      match.userPredictions = await Prediction.find({ match: match._id })
+        .populate('user', 'displayName username')
+        .lean();
+    }
+
+    res.render('admin/matches-overview', { 
+      title: 'Spiele Übersicht - Ergebnisse eingeben',
+      matches,
+      user: req.user 
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).render('error', { message: 'Interner Fehler' });
+  }
+});
+
+// Admin: Alle Spiele anzeigen (API für AJAX)
 router.get('/matches', async (req, res) => {
   const matches = await Match.find().sort({ date: 1 });
   res.json(matches);
@@ -25,8 +48,8 @@ router.post('/matches', async (req, res) => {
   }
 });
 
-// Admin: Spiel-Ergebnis speichern
-router.post('/admin/matches/:id/result', async (req, res) => {
+// Admin: Spiel-Ergebnis speichern (korrigierter Pfad)
+router.post('/matches/:id/result', async (req, res) => {
   try {
     const { scoreA, scoreB } = req.body;
     const match = await Match.findByIdAndUpdate(

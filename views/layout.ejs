@@ -19,7 +19,12 @@
         <a href="/tipps"><i class="fas fa-pen"></i> Tipps</a>
         <a href="/leaderboard"><i class="fas fa-trophy"></i> Tabelle</a>
         <a href="/profil"><i class="fas fa-user"></i> Profil</a>
-        <a href="/admin/spiel-hinzufuegen"><i class="fas fa-plus-circle"></i> Spiel hinzufügen</a>
+        
+        <!-- Admin Links - always visible for authenticated users -->
+        <span style="margin: 0 1rem; color: #666;">|</span>
+        <a href="/admin/spiele-ubersicht" title="Ergebnisse eingeben"><i class="fas fa-flag-checkered"></i></a>
+        <a href="/admin/spiel-hinzufuegen" title="Spiel hinzufügen"><i class="fas fa-plus-circle"></i></a>
+        
         <a href="/logout" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
       <% } else { %>
         <a href="/login"><i class="fas fa-sign-in-alt"></i> Login</a>
